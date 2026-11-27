@@ -1,1 +1,6 @@
-# Firebase Realtime Database rules are deny-by-default; all public complaint operations go through validated callable functions.
+{
+  "rules": {
+    ".read": false,
+    ".write": false
+  }
+}
