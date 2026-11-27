@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Authorized ThinkNova Fixit complaint management dashboard.">
+  <title>Team dashboard | ThinkNova Fixit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+  <main id="auth-view" class="auth-shell">
+    <a class="brand" href="/" aria-label="ThinkNova Fixit home"><span class="brand-mark">T<span>+</span></span><span>ThinkNova <b>Fixit</b></span></a>
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="auth-icon" aria-hidden="true">✳</div>
+      <span class="eyebrow">TEAM WORKSPACE</span>
+      <h1 id="auth-title">Welcome back</h1>
+      <p class="muted">Sign in with your authorized team account to manage campus reports.</p>
+      <button id="google-login" class="google-button" type="button"><span class="google-g" aria-hidden="true">G</span> Continue with Google</button>
+      <div class="divider"><span>or sign in with email</span></div>
+      <form id="login-form" class="login-form">
+        <label for="email">Team email</label>
+        <input id="email" name="email" type="email" autocomplete="username" placeholder="you@college.edu" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+        <button id="email-login" class="primary-button" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="auth-message" class="notice" role="alert" hidden></p>
+      <p class="security-note"><span aria-hidden="true">🔒</span> Team access is verified securely by our server.</p>
+    </section>
+    <a class="back-home" href="/">← Back to ThinkNova Fixit</a>
+  </main>
+
+  <div id="dashboard-view" class="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand sidebar-brand" href="/" aria-label="ThinkNova Fixit home"><span class="brand-mark">T<span>+</span></span><span>ThinkNova <b>Fixit</b></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <a class="nav-link active" href="#complaints"><span class="nav-icon">▦</span> Complaints <span class="nav-count" id="nav-count">0</span></a>
+      <div class="sidebar-bottom"><div class="team-chip"><span class="avatar" id="user-avatar">T</span><span class="team-copy"><b id="user-name">Team member</b><small>Authorized team</small></span></div><button id="logout-button" class="logout-button" type="button"><span aria-hidden="true">↪</span> Sign out</button></div>
+    </aside>
+    <div class="main-area">
+      <header class="topbar"><button class="menu-button" id="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="crumb">ThinkNova Fixit <span>/</span> <b>Complaints</b></div><div class="topbar-right"><span class="live-dot"></span> Live dashboard</div></header>
+      <main class="content" id="complaints">
+        <div class="page-heading"><div><span class="eyebrow">CAMPUS OPERATIONS</span><h1>Complaint dashboard</h1><p>Review reports and keep your campus moving forward.</p></div><button id="refresh-button" class="refresh-button" type="button"><span aria-hidden="true">↻</span> Refresh</button></div>
+        <section class="stats-grid" aria-label="Complaint summary">
+          <article class="stat-card"><span class="stat-label">Total complaints</span><div class="stat-bottom"><strong id="stat-total">—</strong><span class="stat-icon blue">▦</span></div><small>All submitted reports</small></article>
+          <article class="stat-card"><span class="stat-label">Pending</span><div class="stat-bottom"><strong id="stat-pending">—</strong><span class="stat-icon amber">◷</span></div><small>Waiting for attention</small></article>
+          <article class="stat-card"><span class="stat-label">In progress</span><div class="stat-bottom"><strong id="stat-progress">—</strong><span class="stat-icon purple">↗</span></div><small>Being worked on</small></article>
+          <article class="stat-card"><span class="stat-label">Resolved</span><div class="stat-bottom"><strong id="stat-resolved">—</strong><span class="stat-icon green">✓</span></div><small>Successfully completed</small></article>
+        </section>
+        <section class="panel complaints-panel" aria-labelledby="reports-title">
+          <div class="panel-heading"><div><h2 id="reports-title">All complaints</h2><p id="results-count">Loading reports…</p></div><div class="table-tools"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search complaints" aria-label="Search complaints"></label><select id="status-filter" aria-label="Filter by status"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="In Progress">In Progress</option><option value="Resolved">Resolved</option></select></div></div>
+          <div id="dashboard-message" class="notice" role="status" hidden></div>
+          <div class="table-wrap"><table><thead><tr><th>Complaint</th><th>Location</th><th>Category</th><th>Date submitted</th><th>Status</th></tr></thead><tbody id="complaint-list"><tr><td class="loading-cell" colspan="5"><span class="spinner"></span> Loading complaints…</td></tr></tbody></table></div>
+          <div id="empty-state" class="empty-state" hidden><span class="empty-icon">✳</span><h3>No complaints found</h3><p>Try changing your search or filters.</p></div>
+        </section>
+        <footer class="page-footer">ThinkNova Fixit <span>·</span> Built for a better campus</footer>
+      </main>
+    </div>
+    <div id="sidebar-scrim" class="sidebar-scrim"></div>
+  </div>
+</body>
+</html>
